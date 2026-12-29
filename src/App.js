@@ -9,6 +9,7 @@ import AdminLogin from "./pages/AdminLogin";
 import AccessDenied from "./pages/AccessDenied";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import DietPlan from "./pages/DietPlan";
 import GeneratePlan from "./pages/GeneratePlan";
@@ -44,6 +45,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/guest-diet-plan" element={<GuestDietPlan />} />
 
         <Route

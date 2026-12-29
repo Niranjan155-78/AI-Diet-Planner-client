@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../Services/authService";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [form, setForm] = useState({ email: "", password: "" });
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState(location.state?.message || "");
 
   const submit = async (e) => {
     e.preventDefault();
@@ -51,7 +52,18 @@ export default function Login() {
         <button className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
           Login
         </button>
-        {msg && <p className="text-red-500 mt-2">{msg}</p>}
+        <p className="mt-3 text-right">
+          <Link to="/forgot-password" className="text-blue-600 hover:underline">
+            Forgot password?
+          </Link>
+        </p>
+        {msg && (
+          <p
+            className={`${location.state?.message ? "text-green-600" : "text-red-500"} mt-2`}
+          >
+            {msg}
+          </p>
+        )}
       </form>
     </div>
   );

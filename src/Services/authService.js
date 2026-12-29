@@ -34,6 +34,19 @@ export const loginUser = async (data) => {
   }
 };
 
+export const requestPasswordReset = async (email) => {
+  const response = await axios.post(`${BASE_URL}/forgot-password`, { email });
+  return response.data;
+};
+
+export const resetPassword = async (token, password) => {
+  const response = await axios.post(`${BASE_URL}/reset-password`, {
+    token,
+    password,
+  });
+  return response.data;
+};
+
 /* =========================
    ADMIN LOGIN
 ========================= */
