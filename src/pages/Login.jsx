@@ -24,7 +24,12 @@ export default function Login() {
       navigate(res.user.role === "nutrenist" ? "/nutrenist" : "/dashboard");
     } catch (err) {
       console.error(err);
-      setMsg("Login failed");
+      setMsg(
+        err.response?.data?.message ||
+          (err.request
+            ? "Unable to reach the server. Please try again."
+            : "Login failed. Please try again."),
+      );
     }
   };
 
