@@ -14,6 +14,7 @@ export default function CallWindow({ socket, callId, peerName, isCaller, onClose
   const [error, setError] = useState("");
   const [microphoneEnabled, setMicrophoneEnabled] = useState(true);
   const [cameraEnabled, setCameraEnabled] = useState(true);
+  const [soundNeedsActivation, setSoundNeedsActivation] = useState(false);
 
   onCloseRef.current = onClose;
 
@@ -89,6 +90,9 @@ export default function CallWindow({ socket, callId, peerName, isCaller, onClose
     connection.ontrack = (event) => {
       if (remoteVideo.current) {
         remoteVideo.current.srcObject = event.streams[0];
+        remoteVideo.current.play()
+          .then(() => setSoundNeedsActivation(false))
+          .catch(() => setSoundNeedsActivation(true));
       }
     };
 
@@ -171,6 +175,16 @@ export default function CallWindow({ socket, callId, peerName, isCaller, onClose
     setCameraEnabled(enabled);
   };
 
+  const enableRemoteSound = async () => {
+    try {
+      await remoteVideo.current?.play();
+      setSoundNeedsActivation(false);
+    } catch (playError) {
+      console.error("Play remote call audio error:", playError);
+      setError("Could not play call audio. Check your device volume and sound output.");
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-950/90 p-4">
       <div className="w-full max-w-5xl rounded-2xl bg-gray-900 p-4 text-white shadow-2xl">
@@ -202,6 +216,15 @@ export default function CallWindow({ socket, callId, peerName, isCaller, onClose
             aria-label="Your video"
           />
         </div>
+        {soundNeedsActivation && (
+          <button
+            type="button"
+            onClick={enableRemoteSound}
+            className="mt-3 w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold hover:bg-blue-700"
+          >
+            Tap to enable call sound
+          </button>
+        )}
         <div className="mt-4 flex justify-center gap-3">
           <button
             type="button"
